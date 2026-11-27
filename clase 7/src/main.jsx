@@ -23,4 +23,11 @@ Que hace react-router?
     ruta = /home
         IF(ruta == '/products' ){ return <ProductListScreen/>}
         IF(ruta == '/home' ){ return <HomeScreen/>}
+
+
+EN REACT es una mala practica usar <a></a> debido a que esta ordena al navegador a solicitar nuevamente el rucurso indicado
+Es decir que si hago un hipervinculo tipo <a href='/login' >Iniciar sesion</a>
+El usuaro al hacer click en ese hipervinculo obligara al navegador a emitir una consulta HTTP GET a www.domain.name.com/login
+Como siempre cargamos el index esto es POCO CONVENIENTE, debido a que estariamos recargando la pantalla que ya tenemos cargada
+En REACT queremos evitar que el usuario recargue la pagina LO MAS POSIBLE
 */

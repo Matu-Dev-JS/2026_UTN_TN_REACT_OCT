@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router'
 import Usuarios from './Components/Usuarios/Usuarios'
 import HomeScreen from './Screens/HomeScreen'
 import LoginScreen from './Screens/LoginScreen'
+import ProductDetailScreen from './Screens/ProductDetailScreen'
 
 
 export default function App() {
@@ -19,6 +20,10 @@ export default function App() {
       <Route 
         path='/login'
         element={<LoginScreen/>}
+      />
+      <Route 
+        path='/product/:product_id'
+        element={<ProductDetailScreen/>}
       />
     </Routes>
 
