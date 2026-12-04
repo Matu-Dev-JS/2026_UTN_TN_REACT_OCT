@@ -34,15 +34,14 @@ export default function UsersListScreen() {
                     </tr>
                 </thead>
                 <tbody>
-                    {/*
-                    Ejemplo de un usuario de la tabla
+                    
+                    {/* Ejemplo de un usuario de la tabla
                     <tr>
                         <td>1</td>
                         <td>pepe</td>
                         <td>11222333</td>
                         <td>23</td>
-                    </tr> 
-                    */}
+                    </tr>  */}
                 </tbody>
             </table>
             
