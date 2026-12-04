@@ -19,7 +19,18 @@ export default function UsersListScreen() {
             id: users.length + 1
         }
 
-        setUsers(...users, nuevo_usuario)
+        setUsers([...users, nuevo_usuario])
+    }
+
+     function enviarAltaUsuario(event){
+        event.preventDefault()
+
+        const form = event.target
+        
+        const nombre = form.nombre.value
+        const dni = form.dni.value
+        const edad = form.edad.value
+        agregarUsuario(nombre, dni, edad)
     }
 
     /* 
@@ -62,7 +73,7 @@ export default function UsersListScreen() {
             </table>
             
             <h2>Alta de usuario</h2>
-            <form>
+            <form onSubmit={enviarAltaUsuario}>
                 <div>
                     <label htmlFor="nombre">Nombre:</label>
                     <input type="text" name='nombre' id='nombre' />
