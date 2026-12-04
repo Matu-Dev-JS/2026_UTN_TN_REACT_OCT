@@ -2,7 +2,14 @@ import React, { useState } from 'react'
 
 export default function UsersListScreen() {
 
-    const [users, setUsers] = useState([])
+    const [users, setUsers] = useState([
+        {
+            id: 1,
+            nombre: 'pepe',
+            dni: 11222333,
+            edad: 23
+        }
+    ])
 
     function agregarUsuario (nombre, dni, edad){
         const nuevo_usuario = {
@@ -18,6 +25,7 @@ export default function UsersListScreen() {
     /* 
     - Renderizar en la tabla siguiendo el ejemplo comentado la lista de usuarios que proviene del estado users
     - Crear la funcion enviarFormularioAltaUsuario que capture los datos del formulario y cargue esos datos en el estado de usuarios
+    - Crear la funcion eliminarUsuarioPorId(id) que elimine del estado de usuarios el usuario por su ID
     */
 
     return (
@@ -31,17 +39,25 @@ export default function UsersListScreen() {
                         <th>Nombre</th>
                         <th>DNI</th>
                         <th>Edad</th>
+                        <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
-                    
-                    {/* Ejemplo de un usuario de la tabla
-                    <tr>
-                        <td>1</td>
-                        <td>pepe</td>
-                        <td>11222333</td>
-                        <td>23</td>
-                    </tr>  */}
+                    {
+                        users.map((user) =>{
+                            return (
+                                <tr key={user.id}>
+                                    <td> #{user.id}</td>
+                                    <td>{user.nombre}</td>
+                                    <td>{user.dni}</td>
+                                    <td>{user.edad}</td>
+                                    <td>
+                                        <button onClick={() => eliminarUsuarioPorId(user.id)} >eliminar</button>
+                                    </td>
+                                </tr>
+                            )
+                        })
+                    }
                 </tbody>
             </table>
             
