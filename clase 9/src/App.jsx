@@ -8,6 +8,7 @@ import ProductDetailScreen from './Screens/ProductDetailScreen'
 import NotFoundScreen from './Screens/NotFoundScreen'
 import UsersListScreen from './Screens/UsersListScreen'
 import './index.css'
+import ProductsFirebaseScreen from './Screens/ProductsFirebaseScreen'
 
 export default function App() {
 
@@ -36,6 +37,11 @@ export default function App() {
       <Route
         path='/*'
         element={<NotFoundScreen/>}
+      />
+
+      <Route 
+        path='/productos'
+        element={<ProductsFirebaseScreen/>}
       />
     </Routes>
 
