@@ -1,4 +1,4 @@
-import { addDoc, collection, deleteDoc, doc, getDocs } from "firebase/firestore"
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs } from "firebase/firestore"
 import { db } from "../config/firebase"
 
 //Buscar en firestore la lista de productos
@@ -41,4 +41,16 @@ export async function eliminarProductoPorId (producto_id){
     await deleteDoc(
         ref_producto
     )
+}
+
+export async function obtenerProductoPorId (producto_id){
+    const ref_producto = doc(db, 'productos', producto_id)
+    const snapshot = await getDoc(ref_producto)
+
+    if(snapshot.exists()){
+        return {id: snapshot.id, ...snapshot.data()}
+    }
+    else {
+        return null
+    }
 }

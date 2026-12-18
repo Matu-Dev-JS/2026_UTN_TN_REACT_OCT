@@ -9,6 +9,7 @@ import NotFoundScreen from './Screens/NotFoundScreen'
 import UsersListScreen from './Screens/UsersListScreen'
 import './index.css'
 import ProductsFirebaseScreen from './Screens/ProductsFirebaseScreen'
+import ProductoDetalleFirebaseScreen from './Screens/ProductoDetalleFirebaseScreen'
 
 export default function App() {
 
@@ -42,6 +43,11 @@ export default function App() {
       <Route 
         path='/productos'
         element={<ProductsFirebaseScreen/>}
+      />
+
+      <Route 
+        path='/producto/:producto_id'
+        element={<ProductoDetalleFirebaseScreen/>}
       />
     </Routes>
 

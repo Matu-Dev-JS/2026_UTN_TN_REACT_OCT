@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router'
 
 export default function ProductFirebase({producto, handleClickEliminarProductoPorId}) {
 
@@ -13,6 +14,7 @@ export default function ProductFirebase({producto, handleClickEliminarProductoPo
                 ? <span>Eliminado...</span>
                 : <button onClick={() => handleClickEliminarProductoPorId(producto.id)}>Eliminar</button>
             }
+            <Link to={'/producto/' + producto.id}>Ver detalle</Link>
             
             <hr />
         </div>
