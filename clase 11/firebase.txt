@@ -1,0 +1,8 @@
+
+FIREBASE
+Que es una API?
+Que es? 
+Que es serverless?
+Crear un proyecto en firebase
+Integracion con firebase
+Crear una lista de productos en firebase y traerla a nuestra app
